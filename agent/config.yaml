@@ -1,0 +1,4 @@
+server_url: "http://collector:8080/event"
+batch_size: 10
+secret_key: "replace-with-your-secret-key"
+agent_id: "agent-001"

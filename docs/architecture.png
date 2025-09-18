@@ -1,0 +1,30 @@
++-------------------+          +-------------------+           +---------------------+
+|                   |          |                   |           |                     |
+|   Linux Agent     |          |   Collector API   |           |   React Dashboard   |
+| (Go + eBPF)       |          | (Go, Gin, TLS)    |           | (Real-time Charts)  |
+|                   |          |                   |           |                     |
+| - eBPF Programs   |  HTTPS   | - TLS + HMAC Auth |  WebSocket| - Live Charts       |
+| - Syscall Monitor |--------->| - Stores in DB    |---------> | - Alert View        |
+| - Config Loader   |          | - WebSocket Feeds |           | - Risk Dashboard    |
+| - Fallback Mode   |          | - Batch Processor |           | - History Viewer    |
+|                   |          |                   |           |                     |
++-------------------+          +-------------------+           +---------------------+
+        |
+        | YAML Config
+        |
+        v
++-------------------+
+|   Config Files    |
+| (agent/config.yaml|
+|  collector/config)|
++-------------------+
+
+
+
+This shows:
+
+Agent collects data using eBPF & fallback → sends to Collector via TLS + HMAC.
+
+Collector processes data, stores in DB, streams to WebSocket clients.
+
+Dashboard consumes events, shows real-time security insights.

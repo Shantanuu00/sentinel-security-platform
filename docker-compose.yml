@@ -1,0 +1,48 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sentinel
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./db/migrations:/docker-entrypoint-initdb.d
+    networks:
+      - aegis-net
+
+  collector:
+    build: ./collector
+    environment:
+      SECRET_KEY: "replace-with-your-secret-key"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    networks:
+      - aegis-net
+
+  agent:
+    build: ./agent
+    privileged: true  # Required for eBPF
+    depends_on:
+      - collector
+    networks:
+      - aegis-net
+
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "5173:80"
+    depends_on:
+      - collector
+    networks:
+      - aegis-net
+
+networks:
+  aegis-net:
+
+volumes:
+  db_data:
